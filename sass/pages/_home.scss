@@ -1,0 +1,295 @@
+.search-svg {
+  margin-left: 10px;
+}
+
+.btn-login {
+  background-color: $btn-color;
+  width: 103px;
+  height: 34px;
+  border-radius: 60px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  border: none;
+}
+
+.container {
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1270px;
+}
+
+
+.nav-item {
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  // margin: 7px;
+}
+
+.nav-link {
+  color: white !important;
+
+}
+
+header {
+  background-color: $bg-color;
+  height: 828px;
+  overflow: hidden;
+}
+.banner{
+  margin-top:135px;
+  .banner-left{
+  float: left;
+  width: 40%;
+        color: $text-color;
+      overflow: hidden;
+
+  h1{
+    font-family: 'Inter',sans-serif;
+    font-weight: 300;
+    font-size: 46px;
+  }
+
+  p{
+    margin-top: 50px;
+  }
+}
+.payments{
+  color: $btn-color;
+}
+.countries{
+  color: $btn-color;
+  font-size: 14px;
+}
+.play-img{
+  height: 30px;
+  width: 30px;
+}
+
+.banner-right{
+  float: right;
+  overflow: hidden;
+  width: 50%;
+  img{
+    width: 100%;
+    margin-top: 60px;
+  }
+}}
+.banner-btns{
+  margin-top: 50px;
+  margin-right: 100px;
+  overflow: hidden;
+  float: left;
+  width: 70%;
+}
+.primary-btn{
+  background-color:$text-color;
+  height:46px ;
+  width:120px ;
+  border-radius:53px ;
+  border: none;
+  margin-right: 5px;
+}
+.dots{
+  margin-top: 100px;
+  overflow: hidden;
+  float: left;
+}
+.card{
+  width: 327px;
+  height: 263px;
+  border-color: 1px solid #E3E8E8;
+  margin-top: 20px;
+  float: left;  
+  width: 100%;
+  h1{
+    font-family: 'Manrope',sans-serif;
+    font-size: 35px;
+    font-weight: 600;
+  }
+  p{
+    font-family: 'Manrope',sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: #6D6D6C;
+  }
+}
+.card img{
+  height: 80px;
+  width: 80px;
+  padding: 10px ;
+}
+.services {
+  
+  font-family: 'Manrope',sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+.unlock-global-img{
+  width: 200px;
+}
+.sign-in{
+  width: 256px;
+  height: 64px;
+  border-radius: 60px;
+  background-color: $btn-color;
+  font-family: 'Roboto',sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  border: none;
+  &:hover{
+    background-color: darken($btn-color,10%);
+  }
+}
+.unlock-global {
+img{
+  height: 481px;
+}
+h1{
+  font-family: 'Inter',sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+}
+h3{
+  
+  font-family: 'Inter',sans-serif;
+  font-weight: 500;
+  font-size: 28px;
+}
+p{
+  
+  font-family: 'Roboto',sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  color: black;
+}
+}
+.security{
+  width: 100%;
+  height: 1031px;
+  background-color: $bg-color;
+  float: left;
+  overflow: hidden;
+}
+.security .card {
+  background-color: transparent !important;
+}
+.security .card .card-body {
+  color: white;
+ p {
+  color: white;
+  font-family: 'Inter',sans-serif;
+  font-weight: 300;
+  font-size: 24px;
+  }
+  h1{
+    
+  font-family: 'Inter',sans-serif;
+  font-weight: 400;
+  font-size: 52px;
+  span
+  {
+    color: $btn-color;
+  }
+  }
+
+}
+// fAQS
+
+.faqs {
+  margin-top: 20px;
+h1{
+    font-family: 'Manrope',sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+}
+}
+.accordion-item{
+  font-family: 'Inter',sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+
+}
+
+.newsletter{
+  margin-top: 40px;
+  border: 2px solid #CBCBCB;
+  border-radius: 27px;
+     h3{
+font-family: 'Inter',sans-serif;
+  font-weight: 600;
+  font-size: 25px;
+
+  }
+  input{
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 9px;
+    margin-top: 20px;
+  }
+  
+}
+footer {
+  background-color: $bg-color;
+  height: 588px;
+  width: 100%;
+  margin-top: 50px;
+  color: $text-color;
+  h3{font-family: 'Poppins',sans-serif;
+  font-size: 19px;
+font-weight: 600;}
+
+  li {
+    list-style-type: none;
+    margin-top: 20px;
+    font-family: 'Poppins',sans-serif;
+  font-size: 14px;
+font-weight: 400;
+  }
+
+  .footer-logo {
+    width: 243px;
+    height: 93px;
+    display: block;
+  }
+  .footer-info {
+    margin-top: 100px;
+  }
+.footer-info-w{margin-top: 50px;}
+  .social-icons {
+    background-color: $text-color;
+    margin: 5px;
+    border-radius: 20px;
+    padding: 5px;
+    margin-top: 20px;
+  }
+}
+.play-img{
+  margin-top: 5px;
+}
+
+.banner button{
+  width: 200px;
+  height: 50px;
+  display: block;
+}
+
+
+// contact navbar
+
+.heading{
+  font-family: 'Poppins',sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+}
+.contact-us-banner p{
+  color: #6D6D6C;
+}
+.form-check-input:checked {
+    background-color: $btn-color !important;
+    border-color: $btn-color !important;}
+    .navbar-toggler{
+      background-color: none !important;
+    }
