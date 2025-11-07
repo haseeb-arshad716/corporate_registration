@@ -1,5 +1,30 @@
-$bg-color:#26292D;
-$text-color:white;
-$border: 1px solid white;
-$para-color: #6D6D6C;
-$btn-color: #F4C418;
+$font-base: "Poppins",sans-serif;
+$container-radius: 20px;
+
+
+
+$background: #fff;
+
+$theme: (
+  primary: #018175,
+  secondary: #ffffff,
+  form-border: #E7E7E7
+
+);
+
+  $background: #F5F5F5;
+
+$theme: (
+  primary: #018175,
+  secondary: #ffffff,
+  btn : darken(#018175, 5%)
+);
+
+
+$border-radius-form :10px;
+$border-background: #E7E7E7; 
+
+$font-base: 18px;
+
+
+$font-family:"Poppins",sans-serif;
