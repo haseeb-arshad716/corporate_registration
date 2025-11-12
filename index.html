@@ -18,7 +18,8 @@
 
           <a class="navbar-brand" href="#"><img src="images/logo.svg" alt=""></a>
           <div class="d-flex align-items-center">
-            <img src="images/login-button.svg" alt="" class=" login-img me-2">
+            <button onclick="backStep()" class="back-btns"><img src="images/login-button.svg" alt=""
+                class=" login-img me-2"></button>
             <span class="back-login">Back to login</span>
           </div>
         </div>
@@ -30,7 +31,7 @@
   <main>
 
     <div class="container mt-5">
-      <section class="business step active">
+      <section class="business step active" id="step1">
         <div class="row d-flex justify-content-center ">
           <div class="col-lg-3 col-md-4 col-sm-12 left-box d-flex justify-content-center side-bar">
             <div class="row p-4">
@@ -126,7 +127,7 @@
 
 
       <!-- <div class="container mt-5"> -->
-      <section class="business step active mt-4 ">
+      <section class="business step  mt-4 " id="step2">
         <div class="row d-flex justify-content-center ">
           <div class="col-lg-3 col-md-4  left-box d-flex justify-content-center side-bar">
             <div class="row p-4">
@@ -143,7 +144,8 @@
           </div>
 
           <div class="col-lg-9 col-md-9  right-box p-3">
-            <div class="container  ">
+            <div class="container">
+
               <img src="images/business-logo.svg" alt="">
               <span class="business-details">Corporate Wallet Registration Foorm</span>
 
@@ -157,109 +159,111 @@
                   <h3>Step#1 - Business Details</h3>
                 </div>
 
-                <form class="row g-3">
+                <form class="row g-3" id="businessForm">
                   <div class="col-lg-4">
-                    <label for="inputEmail4" class="form-label">Business Name</label>
-                    <input type="email" class="form-control" id="" placeholder="Kiryana Store">
+                    <label for="businessNameInput" class="form-label">Business Name</label>
+                    <input type="text" class="form-control" id="businessNameInput" placeholder="Kiryana Store">
                   </div>
                   <div class="col-lg-4">
-                    <label for="inputPassword4" class="form-label">Business Type</label>
-                    <input type="" class="form-control" id="" placeholder="Sole Propriter">
+                    <label for="businessTypeInput" class="form-label">Business Type</label>
+                    <input type="text" class="form-control" id="businessTypeInput" placeholder="Sole Propriter">
                   </div>
-              </div>
 
-              <div class="row mt-5">
-                <div class="col-lg-12">
-                  <h4>Is your business registered with SECP?</h4>
-                </div>
-                <div class="row mt-3">
-                  <div class="col-lg-4">
-                    <div class="form-check form-check-inline">
-                      <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1"
-                        value="option1">
-                      <label class="form-check-label" for="inlineRadio1">Yes</label>
+
+                  <div class="row mt-5">
+                    <div class="col-lg-12">
+                      <h4>Is your business registered with SECP?</h4>
                     </div>
-                    <div class="form-check form-check-inline">
-                      <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2"
-                        value="option2">
-                      <label class="form-check-label" for="inlineRadio2">No</label>
+                    <div class="row mt-3">
+                      <div class="col-lg-4">
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" name="inlineRadioOptions" id="secpYes"
+                            value="option1">
+                          <label class="form-check-label" for="inlineRadio1">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" name="inlineRadioOptions" id="secpNo"
+                            value="option2">
+                          <label class="form-check-label" for="inlineRadio2">No</label>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-lg-4">
+                      <label class="form-label fw-semibold">Certificate of Incorporation</label>
+
+                      <label for="file" id="certificateOfInc"
+                        class="upload d-flex justify-content-center align-items-center p-3">
+                        <img src="images/upload.svg" alt="">
+                        <span>Upload Documents</span>
+                      </label>
+
+                    </div>
+
+
+
+                    <div class="col-lg-4">
+                      <label for="cityIncorporation" class="form-label mb-2">City of Incorporation</label>
+                      <input type="text" class="form-control mb-4" id="cityIncorporation" name="cityIncorporation"
+                        placeholder="Select">
+
+                      <label for="agingBusiness" class="form-label mb-2">Aging of Business</label>
+                      <input type="text" class="form-control" id="agingBusiness" placeholder="Sole Proprietor">
+                    </div>
+
+                    <div class="col-lg-4">
+                      <label for="DateofInc" class="form-label mb-2">Date of Incorporation</label>
+                      <input type="text" class="form-control mb-4" id="DateofInc" placeholder="Date">
+
+                      <label for="expiryDate" class="form-label mb-2">Expiry Date</label>
+                      <input type="text" class="form-control" id="expiryDate" placeholder="Expiry date">
+                    </div>
+                  </div>
+
+                  <div class="row mt-4">
+                    <div class="col-lg-4">
+                      <label for="numEmployees" class="form-label mb-2">Number of Employees</label>
+                      <input type="text" class="form-control" id="numEmployees" placeholder="Select">
+                    </div>
+
+                    <div class="col-lg-4">
+                      <label for="natureBusiness" class="form-label mb-2">Nature of Business</label>
+                      <input type="text" class="form-control" id="natureBusiness" placeholder="Nature of Business">
+                    </div>
+
+
+                    <div class="col-lg-4">
+                      <label for="businessLocation" class="form-label mb-2">Business Operating Location</label>
+                      <input type="text" class="form-control" id="businessLocation" placeholder="Enter">
                     </div>
 
                   </div>
-                </div>
-              </div>
-              <div class="row mt-2">
-                <div class="col-lg-4">
-                  <label class="form-label fw-semibold">Certificate of Incorporation</label>
-
-                  <label for="file" class="upload d-flex justify-content-center align-items-center p-3">
-                    <img src="images/upload.svg" alt="">
-                    <span>Upload Documents</span>
-                  </label>
-                  <input type="file" id="file">
-                </div>
 
 
+                  <div class="row mt-4">
+                    <div class="col-lg-5">
+                      <label for="Expected" class="form-label mb-2">Expected Business Turnover with AFT  </label>
+                      <input type="text" class="form-control" id="Expected" placeholder="Select">
+                    </div>
 
-                <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">City of Incorporation</label>
-                  <input type="text" class="form-control mb-4" id="" placeholder="Select">
-
-                  <label for="" class="form-label mb-2">Aging of Business</label>
-                  <input type="text" class="form-control" id="" placeholder="Sole Proprietor">
-                </div>
-
-                <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Date of Incorporation</label>
-                  <input type="text" class="form-control mb-4" id="" placeholder="Date">
-
-                  <label for="" class="form-label mb-2">Expiry Date</label>
-                  <input type="text" class="form-control" id="" placeholder="Expiry date">
-                </div>
-              </div>
-
-              <div class="row mt-4">
-                <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Number of Employees</label>
-                  <input type="text" class="form-control" id="" placeholder="Select">
-                </div>
-
-                <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Nature of Business</label>
-                  <input type="text" class="form-control" id="" placeholder="Nature of Business">
-                </div>
+                    <div class="col-lg-3">
+                      <label for="monthlyTurnover" class="form-label mb-2">Monthly Turnover</label>
+                      <input type="text" class="form-control" id="monthlyTurnover" placeholder="Select">
+                    </div>
 
 
-                <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Business Operating Location</label>
-                  <input type="text" class="form-control" id="" placeholder="Enter">
-                </div>
-
+                    <div class="col-lg-4">
+                      <label for="transactionType" class="form-label mb-2">Type of Transaction</label>
+                      <input type="text" class="form-control" id="transactionType" placeholder="Select Transaction">
+                    </div>
+                  </div>
               </div>
 
 
-              <div class="row mt-4">
-                <div class="col-lg-5">
-                  <label for="" class="form-label mb-2">Expected Business Turnover with AFT  </label>
-                  <input type="text" class="form-control" id="Expected" placeholder="Select">
-                </div>
-
-                <div class="col-lg-3">
-                  <label for="" class="form-label mb-2">Monthly Turnover</label>
-                  <input type="text" class="form-control" id="" placeholder="Select">
-                </div>
-
-
-                <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Type of Transaction</label>
-                  <input type="text" class="form-control" id="" placeholder="Select Transaction">
-                </div>
-              </div>
-            </div>
-
-
-            <div class="container mt-4">
-              <div class="row  mb-4">
+              <!-- <div class="container mt-4"> -->
+              <div class="row   mt-4 mb-4">
 
                 <div class="col-lg-6">
                   <label for="businessName" class="form-label">Business Address</label>
@@ -268,62 +272,67 @@
 
                 <div class="col-lg-6">
                   <div class="d-flex justify-content-between align-items-center">
-                    <label for="registered" class="form-label mb-0">Trade body registration </label>
+                    <label for="registered" class="form-label mb-2">Trade body registration </label>
                     <div>
                       <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="registered" id="regYes" value="yes">
+                        <input class="form-check-input" type="radio" name="registered" id="tradeYes" value="yes">
                         <label class="form-check-label" for="regYes">Yes</label>
                       </div>
                       <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="registered" id="regNo" value="no">
+                        <input class="form-check-input" type="radio" name="registered" id="tradeNo" value="no">
                         <label class="form-check-label" for="regNo">No</label>
                       </div>
                     </div>
                   </div>
-                  <div class="upload-2 mt-2 d-flex justify-content-center align-items-center">
+                  <label for="tradeFile" class="upload-2 d-flex justify-content-center align-items-center p-3">
                     <img src="images/upload.svg" alt="">
                     <span>Upload Documents</span>
-                  </div>
+                  </label>
+                  <input type="file" id="tradeFile" hidden>
+
                 </div>
 
 
                 <div class="row mt-4">
                   <div class="col-lg-4 card-form">
 
-                    <label for="" class="form-label mb-2">Form A</label>
+                    <label for="formAFile" class="form-label mb-2">Form A</label>
 
-                    <div class="form-card  d-flex justify-content-center align-items-center mb-2">
+                    <label for="file" class="upload d-flex justify-content-center align-items-center p-3">
                       <img src="images/upload.svg" alt="">
                       <span>Upload Documents</span>
-                    </div>
+                    </label>
+                    <input type="file" id="formAFile" hidden>
                     <p class="company"> 📝 New company? Upload Form 1 instead of Form A. </p>
                   </div>
 
                   <div class="col-lg-4">
 
-                    <label for="" class="form-label mb-2">Form 29</label>
-                    <div class="form-card  d-flex justify-content-center align-items-center">
-
+                    <label for="form29File" class="form-label mb-2">Form 29</label>
+                    <label for="file" class="upload d-flex justify-content-center align-items-center p-3">
                       <img src="images/upload.svg" alt="">
                       <span>Upload Documents</span>
-                    </div>
+                    </label>
+                    <input type="file" id="form29File" hidden>
                   </div>
 
                   <div class="col-lg-4">
 
-                    <label for="" class="form-label mb-2">Proof of income</label>
-                    <div class="form-card  d-flex justify-content-center align-items-center mb-2">
+                    <label for="proofIncomeFile" class="form-label mb-2">Proof of income</label>
+
+                    <label for="file" class="upload d-flex justify-content-center align-items-center p-3">
                       <img src="images/upload.svg" alt="">
                       <span>Upload Documents</span>
-                    </div>
+                    </label>
+                    <input type="file" id="proofIncomeFile" hidden>
                     <a class="Submit">What Can You Submit as Proof of Income?</a>
                   </div>
-
+                  </form>
 
 
                   <div class="row mt-2">
                     <div class="container d-flex justify-content-end">
-                      <button type="button" class="next">Next</button>
+                      <button type="button" class="form-next">Next</button>
                     </div>
                   </div>
                 </div>
@@ -342,7 +351,7 @@
       <!-- section 3  -->
 
       <!-- <div class="container mt-4"> -->
-      <section class="account-holder step active mt-4 ">
+      <section class="account-holder step mt-4 ">
         <div class="row">
           <div class="col-lg-3 col-md-4  left-box d-flex justify-content-center side-bar">
             <div class="row p-4">
@@ -379,18 +388,18 @@
               <div class="row d-flex align-items-end mt-3">
                 <div class="col-md-3">
 
-                  <label for="" class="form-label mb-2">Account Holder Name</label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Name">
+                  <label for="accountHolderName" class="form-label mb-2">Account Holder Name</label>
+                  <input type="email" class="form-control py-3" id="accountHolderName" placeholder="Name">
                 </div>
                 <div class="col-md-3">
 
-                  <label for="" class="form-label mb-2">CNIC Number</label>
-                  <input type="email" class="form-control py-3" id="" placeholder="CNIC Number">
+                  <label for="cnicNum" class="form-label mb-2">CNIC Number</label>
+                  <input type="email" class="form-control py-3" id="cnicNum" placeholder="CNIC Number">
                 </div>
                 <div class="col-md-3">
 
-                  <label for="" class="form-label mb-2">CNIC Insuance Date</label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Isuance Date">
+                  <label for="issuance" class="form-label mb-2">CNIC Insuance Date</label>
+                  <input type="email" class="form-control py-3" id="issuance" placeholder="Isuance Date">
 
                 </div>
 
@@ -403,29 +412,14 @@
               <div class="row d-flex mt-3">
                 <div class="col-lg-6">
 
-                  <label for="" class="form-label mb-2">Father’s Name</label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Enter">
+                  <label for="fatherName" class="form-label mb-2">Father’s Name</label>
+                  <input type="email" class="form-control py-3" id="fatherName" placeholder="Enter">
                 </div>
 
                 <div class="col-lg-6">
 
-                  <label for="" class="form-label mb-2">Nationality</label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Enter">
-                </div>
-              </div>
-
-
-              <div class="row d-flex mt-3">
-                <div class="col-lg-6">
-
-                  <label for="" class="form-label mb-2">Residential Address</label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Enter">
-                </div>
-
-                <div class="col-lg-6">
-
-                  <label for="" class="form-label mb-2">Current Mailing Address </label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Enter">
+                  <label for="Nationality" class="form-label mb-2">Nationality</label>
+                  <input type="email" class="form-control py-3" id="Nationality" placeholder="Enter">
                 </div>
               </div>
 
@@ -433,35 +427,51 @@
               <div class="row d-flex mt-3">
                 <div class="col-lg-6">
 
-                  <label for="" class="form-label mb-2">Contact Number</label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Enter">
+                  <label for="resAddress" class="form-label mb-2">Residential Address</label>
+                  <input type="email" class="form-control py-3" id="resAddress" placeholder="Enter">
                 </div>
 
                 <div class="col-lg-6">
 
-                  <label for="" class="form-label mb-2">Emergency Contact </label>
-                  <input type="email" class="form-control py-3" id="" placeholder="Enter">
+                  <label for="mailAddress" class="form-label mb-2">Current Mailing Address </label>
+                  <input type="email" class="form-control py-3" id="mailAddress" placeholder="Enter">
+                </div>
+              </div>
+
+
+              <div class="row d-flex mt-3">
+                <div class="col-lg-6">
+
+                  <label for="contact" class="form-label mb-2">Contact Number</label>
+                  <input type="email" class="form-control py-3" id="contact" placeholder="Enter">
+                </div>
+
+                <div class="col-lg-6">
+
+                  <label for="EmergencyContact" class="form-label mb-2">Emergency Contact </label>
+                  <input type="email" class="form-control py-3" id="EmergencyContact" placeholder="Enter">
                 </div>
               </div>
 
 
               <div class="row d-flex">
-                <div class="col-lg-6">
-
-
-                  <label for="" class="form-label mt-3">CNIC Image Front</label>
-                  <div class="upload d-flex align-items-center justify-content-center w-100">
+                <div class="col-lg-6 mt-3">
+                  <label for="" class="form-label mb-2">CNIC Image Front </label>
+                  <label for="fileFront" class="upload d-flex align-items-center justify-content-center w-100">
                     <img src="images/upload.svg" alt="">
                     <span>Upload File</span>
-                  </div>
+                  </label>
+                  <input type="file" id="fileFront" hidden>
                 </div>
+
 
                 <div class="col-lg-6 mt-3">
                   <label for="" class="form-label mb-2">CNIC Image Back </label>
-                  <div class="upload d-flex align-items-center justify-content-center w-100">
+                  <label for="fileFront" class="upload d-flex align-items-center justify-content-center w-100">
                     <img src="images/upload.svg" alt="">
                     <span>Upload File</span>
-                  </div>
+                  </label>
+                  <input type="file" id="fileFront" hidden>
                 </div>
               </div>
 
@@ -472,13 +482,13 @@
 
                 <div class="col-lg-3 d-flex justify-content-lg-end justify-content-start gap-4">
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="secp" id="secpYes" value="yes">
-                    <label class="form-check-label" for="secpYes">Yes</label>
+                    <input class="form-check-input" type="radio" name="secp" id="secpYes_step3" value="yes">
+                    <label class="form-check-label" for="secpYes_step3">Yes</label>
                   </div>
 
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="secp" id="secpNo" value="no">
-                    <label class="form-check-label" for="secpNo">No</label>
+                    <input class="form-check-input" type="radio" name="secp" id="secpNo_step3" value="no">
+                    <label class="form-check-label" for="secpNo_step3">No</label>
                   </div>
 
                 </div>
@@ -487,8 +497,14 @@
 
               <div class="row ">
                 <div class="col-lg-6 col-md-8 col-12">
+
                   <div class="upload d-flex align-items-center justify-content-center w-100">
+
+
                     <span class="form-border">FATCA FORM</span>
+
+
+
                   </div>
                 </div>
                 <div class="col-lg-6 col-md-8 col-12">
@@ -515,18 +531,18 @@
       <!-- section 4  -->
 
       <!-- <div class="container mt-4"> -->
-      <section class="account-holder step active mt-4 ">
+      <section class="account-holder step  mt-4  Preview ">
         <div class="row">
           <div class="col-lg-3 col-md-4  left-box d-flex justify-content-center side-bar">
             <div class="row p-4">
               <div class="col-lg-12">
                 <h3 class="register">Account Registration</h3>
                 <ul class="account-list mt-5">
-                  <li><span class="account-steps active">1</span> Verification</li>
+                  <li><span class="account-steps disabled">1</span> Verification</li>
                   <div class="v-line"></div>
-                  <li><span class="account-steps active">2</span> Registration Details </li>
+                  <li><span class="account-steps disabled">2</span> Registration Details </li>
                   <div class="v-line"></div>
-                  <li><span class="account-steps ">3</span> Business Details </li>
+                  <li><span class="account-steps disabled">3</span> Business Details </li>
                 </ul>
               </div>
             </div>
@@ -543,13 +559,14 @@
               <div class="row d-flex align-items-end mt-3">
                 <div class="col-lg-4">
 
-                  <label for="" class="form-label mb-2">Business Name</label>
-                  <input type="email" class="form-control py-3" id="active-form" placeholder="Kiryana Store">
+                  <label for="previewBusinessName" class="form-label mb-2">Business Name</label>
+                  <input type="email" class="form-control py-3" id="previewBusinessName" placeholder="Kiryana Store">
                 </div>
                 <div class="col-lg-4">
 
-                  <label for="" class="form-label mb-2">Business Type</label>
-                  <input type="email" class="form-control py-3" id="active-form" placeholder="Sole Propriter">
+                  <label for="previewBusinessTypeInput" class="form-label mb-2">Business Type</label>
+                  <input type="email" class="form-control py-3" id="previewBusinessTypeInput"
+                    placeholder="Sole Propriter">
                 </div>
 
               </div>
@@ -589,25 +606,26 @@
 
                 <div class="col-lg-4">
 
-                  <label for="" class="form-label mb-2">Certificate of Incorporation</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Kiryana Store">
+                  <label for="previewCityIncorporation" class="form-label mb-2">City of Incorporation</label>
+                  <input type="email" class="form-control py-3 active" id="previewCityIncorporation"
+                    placeholder="Kiryana Store">
 
                   <div class="col-lg-12 mt-4">
 
-                    <label for="" class="form-label mb-2">Aging of Business</label>
-                    <input type="email" class="form-control py-3 active" id="active-form" placeholder="Date">
+                    <label for="previewagingofBusiness" class="form-label mb-2">Aging of Business</label>
+                    <input type="email" class="form-control py-3 active" id="previewagingofBusiness" placeholder="Date">
                   </div>
                 </div>
 
                 <div class="col-lg-4 ">
 
-                  <label for="" class="form-label mb-2">Date of Incorporation </label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Date">
+                  <label for="previewDateinc" class="form-label mb-2">Date of Incorporation </label>
+                  <input type="email" class="form-control py-3 active" id="previewDateinc" placeholder="Date">
 
                   <div class="col-lg-12 mt-4">
 
-                    <label for="" class="form-label mb-2">Expiry Date</label>
-                    <input type="email" class="form-control py-3 active" id="active-form" placeholder="Expiry Date">
+                    <label for="previewExpiry" class="form-label mb-2">Expiry Date</label>
+                    <input type="email" class="form-control py-3 active" id="previewExpiry" placeholder="Expiry Date">
                   </div>
                 </div>
 
@@ -616,21 +634,22 @@
 
               <div class="row mt-4">
                 <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Number of Employees</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Select">
+                  <label for="noOfEmp" class="form-label mb-2">Number of Employees</label>
+                  <input type="email" class="form-control py-3 active" id="noOfEmp" placeholder="Select">
 
                 </div>
 
                 <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Nature of Business</label>
-                  <input type="email" class="form-control py-3 active" id="active-form"
+                  <label for="previewNatofbus" class="form-label mb-2">Nature of Business</label>
+                  <input type="email" class="form-control py-3 active" id="previewNatofbus"
                     placeholder="Nature of Business">
 
                 </div>
 
                 <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Business Operating Location</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Enter">
+                  <label for="previewBusinessOperating" class="form-label mb-2">Business Operating Location</label>
+                  <input type="email" class="form-control py-3 active" id="previewBusinessOperating"
+                    placeholder="Enter">
 
                 </div>
               </div>
@@ -638,21 +657,23 @@
 
               <div class="row mt-4">
                 <div class="col-lg-5">
-                  <label for="" class="form-label mb-2">Expected Business Turnover with AFT  </label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Select">
+                  <label for="previewExpectedTurnover" class="form-label mb-2">Expected Business Turnover with
+                    AFT  </label>
+                  <input type="email" class="form-control py-3 active" id="previewExpectedTurnover"
+                    placeholder="Select">
 
                 </div>
 
                 <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">XMonthly Turnover</label>
-                  <input type="email" class="form-control py-3 active" id="active-form"
+                  <label for="previewExpectedMonthly" class="form-label mb-2">XMonthly Turnover</label>
+                  <input type="email" class="form-control py-3 active" id="previewExpectedMonthly"
                     placeholder="Select Transaction">
 
                 </div>
 
                 <div class="col-lg-3">
-                  <label for="" class="form-label mb-2">Select Transaction</label>
-                  <input type="email" class="form-control py-3 active" id="active-form"
+                  <label for="previewTransactionType" class="form-label mb-2">Select Transaction</label>
+                  <input type="email" class="form-control py-3 active" id="previewTransactionType"
                     placeholder="Select Transaction">
 
                 </div>
@@ -661,8 +682,8 @@
               <div class="row mt-4">
 
                 <div class="col-lg-6">
-                  <label for="businessName" class="form-label">Business Address</label>
-                  <input type="text" class="form-control" id="businessName" placeholder="Enter business name">
+                  <label for="previewbusinessName" class="form-label">Business Address</label>
+                  <input type="text" class="form-control"class="previewbusinessName" id="previewbusinessName" placeholder="Enter business name">
                 </div>
 
                 <div class="col-lg-6">
@@ -671,7 +692,7 @@
                     <div>
 
                       <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="registered" id="regYes" value="yes">
+                        <input class="form-check-input" type="radio" name="registered" id="regYes" value="yes" checked>
                         <label class="form-check-label" for="regYes">Yes</label>
                       </div>
                       <div class="form-check form-check-inline">
@@ -682,7 +703,7 @@
                   </div>
                   <div class="col-lg-4">
 
-                    <label for="file" class="upload d-flex justify-content-center align-items-center p-3">
+                    <label for="file" class="upload-2 d-flex justify-content-center align-items-center p-3">
                       <img src="images/upload.svg" alt="">
                       <span>Upload Documents</span>
                     </label>
@@ -728,20 +749,21 @@
 
               <div class="row mt-4">
                 <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">Account Holder Name</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Name">
+                  <label for="previewAccountHolder" class="form-label mb-2">Account Holder Name</label>
+                  <input type="email" class="form-control py-3 active" id="previewAccountHolder" placeholder="Name">
 
                 </div>
 
                 <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">CNIC Number</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="CNIC Number">
+                  <label for="previewCnicNum" class="form-label mb-2">CNIC Number</label>
+                  <input type="email" class="form-control py-3 active" id="previewCnicNum" placeholder="CNIC Number">
 
                 </div>
 
                 <div class="col-lg-4">
-                  <label for="" class="form-label mb-2">CNIC Expiry Date</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="CNIC Expiry Date">
+                  <label for="previewCnicExpiry" class="form-label mb-2">CNIC Expiry Date</label>
+                  <input type="email" class="form-control py-3 active" id="previewCnicExpiry"
+                    placeholder="CNIC Expiry Date">
 
                 </div>
 
@@ -750,29 +772,29 @@
 
               <div class="row mt-4">
                 <div class="col-lg-6">
-                  <label for="" class="form-label mb-2">Father’s Name</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Enter">
+                  <label for="previewFatherName" class="form-label mb-2">Father’s Name</label>
+                  <input type="email" class="form-control py-3 active" id="previewFatherName" placeholder="Enter">
 
                 </div>
 
                 <div class="col-lg-6">
-                  <label for="" class="form-label mb-2">Nationality</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="Enter">
+                  <label for="previewNationality" class="form-label mb-2">Nationality</label>
+                  <input type="email" class="form-control py-3 active" id="previewNationality" placeholder="Enter">
 
                 </div>
               </div>
 
               <div class="row mt-4">
                 <div class="col-lg-6">
-                  <label for="" class="form-label mb-2">Residential Address</label>
-                  <input type="email" class="form-control py-3 active" id="active-form"
+                  <label for="previewResidentialAddress" class="form-label mb-2">Residential Address</label>
+                  <input type="email" class="form-control py-3 active" id="previewResidentialAddress"
                     placeholder="Enter residential address here">
 
                 </div>
 
                 <div class="col-lg-6">
-                  <label for="" class="form-label mb-2">Current Mailing Address </label>
-                  <input type="email" class="form-control py-3 active" id="active-form"
+                  <label for="currentMailingAddress" class="form-label mb-2">Current Mailing Address </label>
+                  <input type="email" class="form-control py-3 active" id="currentMailingAddress"
                     placeholder="Enter mailing address here">
 
                 </div>
@@ -780,14 +802,14 @@
 
               <div class="row mt-4">
                 <div class="col-lg-6">
-                  <label for="" class="form-label mb-2">Contact Number</label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="031652356">
+                  <label for="previewContact" class="form-label mb-2">Contact Number</label>
+                  <input type="email" class="form-control py-3 active" id="previewContact" placeholder="031652356">
 
                 </div>
 
                 <div class="col-lg-6">
-                  <label for="" class="form-label mb-2">Emergency Contact </label>
-                  <input type="email" class="form-control py-3 active" id="active-form" placeholder="031652356">
+                  <label for="previewEmergency" class="form-label mb-2">Emergency Contact </label>
+                  <input type="email" class="form-control py-3 active" id="previewEmergency" placeholder="031652356">
 
                 </div>
               </div>
@@ -797,8 +819,10 @@
                   <label for="" class="form-label mb-3">CNIC Image Front </label>
 
                   <div class="image-box">
-
-                    <img src="images/id-front.svg" alt="Front ID" class="img-fluid w-100">
+                    <label for="file">
+                      <img src="images/id-front.svg" alt="Front ID" class="img-fluid w-100">
+                      <input type="file" id="file" />
+                    </label>
 
                   </div>
                 </div>
@@ -807,8 +831,10 @@
                   <label for="" class="form-label mb-3">CNIC Image Back  </label>
 
                   <div class="image-box">
-                    <img src="images/id-back2.svg" alt="Back ID" class="img-fluid w-100">
-                  </div>
+                    <label for="file">
+                      <img src="images/id-back2.svg" alt="Front ID" class="img-fluid w-100">
+                      <input type="file" id="file" />
+                    </label> </div>
                 </div>
               </div>
 
@@ -847,8 +873,8 @@
 
               <div class="row mt-4">
                 <div class="container d-flex justify-content-end">
-                  <button class="Back-btn me-3">Back</button>
-                  <button type="button" class="Submit-btn">Submit</button>
+                  <button class="Back-btn me-3" onclick="backStep()">Back</button>
+                  <button type="button" class="Submit-preview-btn">Submit</button>
                 </div>
               </div>
 
@@ -860,7 +886,7 @@
       </section>
       <!-- section 5  -->
 
-      <section class="step active mt-4">
+      <section class="step  mt-4">
         <!-- <div class="container"> -->
         <div class="row align-items-center">
 

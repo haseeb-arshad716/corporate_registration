@@ -192,7 +192,7 @@ margin-bottom: 30px;
   }
 
   &.disabled {
-    background-color: #7fa4a1;
+    background-color: #7fa4a1 ;
     color: #d9d9d9;
     border-color: #7fa4a1;
   }
@@ -260,7 +260,9 @@ margin-bottom: 30px;
   font-weight: 500;
 }
 
-#businessName {
+
+
+.previewbusinessName {
   height: 180px;
   width: 400px;
 
@@ -269,7 +271,6 @@ margin-bottom: 30px;
     margin-bottom: 20px;
     } 
 }
-
 .upload-2 {
   height: 180px;
   width: 400px;
@@ -378,6 +379,27 @@ margin-bottom: 30px;
   font-size: 20px;
   font-family: $font-family;
   transition: 0.5s all ease-in;
+
+  &:hover {
+    background-color: get-theme(btn);
+  }
+  @media (max-width: 576px){
+    width: 100%;
+  }
+}
+
+.Submit-preview-btn{
+   width: 220px;
+  height: 70px;
+  background-color: get-theme(primary);
+  color: get-theme(secondary);
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 20px;
+  font-family: $font-family;
+  transition: 0.5s all ease-in;
+
 
   &:hover {
     background-color: get-theme(btn);
