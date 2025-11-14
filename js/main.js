@@ -1,6 +1,6 @@
 let formData = {
+    step1: {},
     step2: {},
-    step3: {},
 };
 
 let nextBtn = document.querySelector(".next");
@@ -12,6 +12,10 @@ let previewSubmit = document.querySelector(".Submit-preview-btn");
 
 let secpYes = document.getElementById("secpYes");
 let secpNo = document.getElementById("secpNo");
+let secpYes2 = document.getElementById("secpYes2");
+let secpNo2 = document.getElementById("secpNo2");
+let USyes = document.getElementById("USyes");
+let USno = document.getElementById("USno");
 nextBtn.disabled = true;
 
 secpYes.addEventListener("click", () => (nextBtn.disabled = false));
@@ -41,7 +45,7 @@ nextBtn.addEventListener("click", () => {
 });
 
 step2next.addEventListener("click", () => {
-    formData.step2 = {
+    formData.step1 = {
         businessName: document.getElementById("businessNameInput").value.trim(),
         businessType: document.getElementById("businessTypeInput").value.trim(),
         cityInc: document.getElementById("cityIncorporation").value.trim(),
@@ -52,41 +56,57 @@ step2next.addEventListener("click", () => {
         businessNature: document.getElementById("natureBusiness").value.trim(),
         expectedTurnover: document.getElementById("Expected").value.trim(),
         monthlyTurnover: document.getElementById("monthlyTurnover").value.trim(),
+        expiry: document.getElementById("expiryDate").value.trim(),
         transactionType: document.getElementById("transactionType").value.trim(),
         businessAddress: document.getElementById("businessName").value.trim(),
-        secpRegistered: document.getElementById("secpYes").checked ? "yes" : "no",
+        secpRegistered: secpYes2.checked ? "yes" : "no",
         tradeRegistered: document.getElementById("tradeYes").checked ? "yes" : "no",
     };
 
-    if (
-        formData.step2.secpRegistered === "no" ||
-        formData.step2.secpRegistered === ""
-    ) {
-        alert("You cannot continue without SECP registration!");
+
+    for (let key in formData.step1) {
+        if (formData.step1[key] === "" || formData.step1[key] === null) {
+            alert(" Please fill all Step2 fields before continuing!");
+            return;
+        }
+    }
+
+
+    if (!secpYes2.checked && !secpNo2.checked) {
+        alert(" Please select SECP registration (Yes or No)!");
+        return;
+    }
+
+    if (secpNo2.checked) {
+        alert(" You cannot continue without SECP registration!");
         return;
     }
 
     if (
-        formData.step2.tradeRegistered === "no" ||
-        formData.step2.tradeRegistered === ""
+        formData.step1.tradeRegistered === "no" ||
+        formData.step1.tradeRegistered === ""
     ) {
         alert("Please select Yes Trade registration to continue!");
         return;
     }
 
-    for (let key in formData.step2) {
-        if (formData.step2[key] === "" || formData.step2[key] === null) {
-            alert("⚠️ Please fill all Step2 fields before continuing!");
-            return;
-        }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(formData.step1.dateInc)) {
+        alert("Please enter a valid Incorporation date in YYYY-MM-DD format");
+        return;
     }
 
-    console.log("Step2 Data:", formData.step2);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(formData.step1.expiry)) {
+        alert("Please enter a valid Expriy date in YYYY-MM-DD format");
+        return;
+    }
+
+    console.log("Step1 Data:", formData.step1);
     goToNextStep();
 });
 
 submit.addEventListener("click", () => {
-    formData.step3 = {
+    formData.step2 = {
         cnicNum: document.getElementById("cnicNum").value.trim(),
         accHolderName: document.getElementById("accountHolderName").value.trim(),
         issuance: document.getElementById("issuance").value.trim(),
@@ -97,19 +117,23 @@ submit.addEventListener("click", () => {
         contact: document.getElementById("contact").value.trim(),
         EmergencyContact: document.getElementById("EmergencyContact").value.trim(),
         secpRegistered: document.getElementById("secpYes_step3").checked ?
-            "yes" :
-            "no",
+            "yes" : "no",
     };
 
     if (
-        formData.step3.secpRegistered === "no" ||
-        formData.step3.secpRegistered === ""
-    ) 
-    for (let key in formData.step3) {
-        if (formData.step3[key] === "" || formData.step3[key] === null) {
-            alert("⚠️ Please fill all Step3 fields before submitting!");
-            return;
+        formData.step2.secpRegistered === "no" ||
+        formData.step2.secpRegistered === ""
+
+    )
+        for (let key in formData.step2) {
+            if (formData.step2[key] === "" || formData.step2[key] === null) {
+                alert(" Please fill all Step2 fields before submitting!");
+                return;
+            }
         }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(formData.step2.issuance)) {
+        alert("please enter a valid issuance date yyyy-mm-dd ");
+        return;
     }
 
     console.log("Full Form Data:", formData);
@@ -121,60 +145,67 @@ submit.addEventListener("click", () => {
 
 function preview() {
     document.getElementById("previewBusinessName").value =
-        formData.step2.businessName;
+        formData.step1.businessName;
     document.getElementById("previewBusinessTypeInput").value =
-        formData.step2.businessType;
+        formData.step1.businessType;
     document.getElementById("previewCityIncorporation").value =
-        formData.step2.cityInc;
+        formData.step1.cityInc;
     document.getElementById("previewagingofBusiness").value =
-        formData.step2.aging;
+        formData.step1.aging;
     document.getElementById("previewDateinc").value =
-        formData.step2.previewDateinc;
+        formData.step1.previewDateinc;
     document.getElementById("previewDateinc").value =
-        formData.step2.previewDateinc;
-    document.getElementById("noOfEmp").value = formData.step2.numEmployees;
+        formData.step1.dateInc;
+    document.getElementById("noOfEmp").value =
+        formData.step1.numEmployees;
     document.getElementById("previewNatofbus").value =
-        formData.step2.businessNature;
+        formData.step1.businessNature;
     document.getElementById("previewBusinessOperating").value =
-        formData.step2.businessLocation;
+        formData.step1.businessLocation;
     document.getElementById("previewExpectedTurnover").value =
-        formData.step2.expectedTurnover;
+        formData.step1.expectedTurnover;
     document.getElementById("previewExpectedMonthly").value =
-        formData.step2.monthlyTurnover;
+        formData.step1.monthlyTurnover;
     document.getElementById("previewTransactionType").value =
-        formData.step2.transactionType;
+        formData.step1.transactionType;
     document.getElementById("previewbusinessName").value =
-        formData.step2.businessAddress;
+        formData.step1.businessAddress;
 
     document.getElementById("previewAccountHolder").value =
-        formData.step3.accHolderName;
+        formData.step2.accHolderName;
     document.getElementById("previewCnicNum").value =
-        formData.step3.cnicNum;
+        formData.step2.cnicNum;
     document.getElementById("previewAccountHolder").value =
-        formData.step3.accHolderName;
+        formData.step2.accHolderName;
     document.getElementById("previewCnicExpiry").value =
-        formData.step3.issuance;
+        formData.step2.issuance;
     document.getElementById("previewFatherName").value =
-        formData.step3.fatherName;
-    document.getElementById("previewCnicExpiry").value =
-        formData.step3.issuance;
+        formData.step2.fatherName;
+    document.getElementById("previewExpiry").value =
+        formData.step2.expiry;
     document.getElementById("previewNationality").value =
-        formData.step3.Nationality;
+        formData.step2.Nationality;
     document.getElementById("previewResidentialAddress").value =
-        formData.step3.resAddress;
+        formData.step2.resAddress;
     document.getElementById("previewNationality").value =
-        formData.step3.Nationality;
+        formData.step2.Nationality;
     document.getElementById("currentMailingAddress").value =
-        formData.step3.mailAddress;
+        formData.step2.mailAddress;
     document.getElementById("previewContact").value =
-        formData.step3.contact;
+        formData.step2.contact;
     document.getElementById("previewEmergency").value =
-        formData.step3.EmergencyContact;
+        formData.step2.EmergencyContact;
 
 }
 
 previewSubmit.addEventListener("click", () => {
-  console.log("✅ Final Preview Submitted!");
-  alert("🎉 Your form has been successfully submitted!");
-  goToNextStep(); // go to thank-you or confirmation section
+
+    if (!USyes.checked && !USno.checked) {
+        alert(" Please select US Director National (Yes or No)!");
+        return;
+    }
+
+    console.log(" Final Preview Submitted!");
+    alert(" Your form has been successfully submitted!");
+    goToNextStep();
 });

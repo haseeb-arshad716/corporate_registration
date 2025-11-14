@@ -22,6 +22,7 @@ body {
   background-color: get-theme(secondary) !important;
   border-radius: 20px;
 
+
   .form-label {
     font-weight: 500;
     font-size: 20px;
@@ -59,23 +60,28 @@ body {
     font-size: 20px;
     font-family: $font-family;
 
-      @media (max-width: 576px){
-font-size: 15px;   
-text-align: center;
-margin-left: 10px;
-}
-
-  }
-
-  @media (max-width: 576px){
-    .Corporate{
-      text-align: center;
-    }
-    .Good{
+    @media (max-width: 576px) {
+      font-size: 15px;
       text-align: center;
       margin-left: 10px;
     }
-   
+
+  }
+
+  @media (max-width: 576px) {
+    .Corporate {
+      text-align: center;
+    }
+
+    .Good {
+      text-align: center;
+      margin-left: 10px;
+    }
+
+  }
+
+  @media (min-width:577px) and (max-width:992px){
+    min-width: 100%;
   }
 }
 
@@ -84,10 +90,10 @@ margin-left: 10px;
   border-color: #e7e7e7;
   border-radius: 20px;
 
-   @media (max-width: 576px){
+  @media (max-width: 576px) {
     text-align: center;
-    }
- 
+  }
+
 }
 
 .next {
@@ -105,7 +111,12 @@ margin-left: 10px;
   &:hover {
     background-color: get-theme(btn);
   }
-  @media (max-width: 576px){
+
+  @media (max-width: 576px) {
+    margin-top: 10px;
+    width: 100%;
+  }
+   @media (min-width: 577px) and (max-width:992px) {
     margin-top: 10px;
     width: 100%;
   }
@@ -131,24 +142,25 @@ margin-left: 10px;
 }
 
 .side-bar {
-  background-image: url("/images/banner.svg");
+  background-image: url('images/banner.svg');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
   border-radius: 20px;
- width: 100%;
+  width: 100%;
 
-  @media (max-width:576px){
-min-width: 100%;
-justify-content: center;
-display: flex;
-margin-bottom: 30px;
+  @media (max-width:576px) {
+    min-width: 100%;
+    justify-content: center;
+    display: flex;
+    margin-bottom: 30px;
   }
-  @media (max-width:992px){
-min-width: 100%;
-justify-content: center;
-display: flex;
-margin-bottom: 30px;
+
+  @media (max-width:992px) {
+    min-width: 100%;
+    justify-content: center;
+    display: flex;
+    margin-bottom: 30px;
   }
 }
 
@@ -192,7 +204,7 @@ margin-bottom: 30px;
   }
 
   &.disabled {
-    background-color: #7fa4a1 ;
+    background-color: #7fa4a1;
     color: #d9d9d9;
     border-color: #7fa4a1;
   }
@@ -216,9 +228,11 @@ margin-bottom: 30px;
   display: none;
  
 }
+
 .step.active {
-  display: block;
- }
+  display: block; 
+  
+}
 
 .text {
   border: dotted;
@@ -249,9 +263,14 @@ margin-bottom: 30px;
   font-size: 18px;
   font-weight: 400;
 
-   @media (max-width: 576px){
-   margin-bottom: 10px; 
+  @media (max-width: 576px) {
+    margin-bottom: 10px;
   }
+   @media (min-width: 577px) and (max-width:992px) {
+    margin-top: 10px;
+    width: 100%;
+  }
+
 }
 
 .form-label {
@@ -266,11 +285,12 @@ margin-bottom: 30px;
   height: 180px;
   width: 400px;
 
-    @media (max-width: 576px){
+  @media (max-width: 576px) {
     width: 100%;
     margin-bottom: 20px;
-    } 
+  }
 }
+
 .upload-2 {
   height: 180px;
   width: 400px;
@@ -279,9 +299,12 @@ margin-bottom: 30px;
   border-radius: $border-radius-form;
   color: get-theme(primary);
 
-    @media (max-width: 576px){
+  @media (max-width: 576px) {
     width: 100%;
-    }
+  }
+  @media (min-width:577px) and (max-width:992px){
+    width: 100%;
+  }
 }
 
 .form-card {
@@ -292,9 +315,9 @@ margin-bottom: 30px;
   height: 200px;
   width: 250px;
 
-    @media (max-width: 576px){
+  @media (max-width: 576px) {
     text-align: center;
-    }
+  }
 
   img {
     cursor: pointer;
@@ -304,9 +327,12 @@ margin-bottom: 30px;
 #Expected {
   width: 80% !important;
 
-   @media (max-width: 576px){
+  @media (max-width: 576px) {
     width: 100% !important;
-    }
+  }
+   @media (min-width: 577px) and (max-width:992px) {
+    width: 100% !important;
+  }
 
 }
 
@@ -315,7 +341,7 @@ margin-bottom: 30px;
     color: get-theme(primary);
   }
 
-  
+
 }
 
 .Submit {
@@ -325,6 +351,12 @@ margin-bottom: 30px;
     color: get-theme(btn);
   }
 
+
+}
+.registered{
+  @media (max-width: 576px) {
+    margin-top: 20px;
+  }
   
 }
 
@@ -362,7 +394,8 @@ margin-bottom: 30px;
     background-color: get-theme(btn);
     color: white !important;
   }
-  @media (max-width: 576px){
+
+  @media (max-width: 576px) {
     width: 100%;
     margin-top: 20px;
   }
@@ -383,13 +416,14 @@ margin-bottom: 30px;
   &:hover {
     background-color: get-theme(btn);
   }
-  @media (max-width: 576px){
+
+  @media (max-width: 576px) {
     width: 100%;
   }
 }
 
-.Submit-preview-btn{
-   width: 220px;
+.Submit-preview-btn {
+  width: 220px;
   height: 70px;
   background-color: get-theme(primary);
   color: get-theme(secondary);
@@ -404,7 +438,8 @@ margin-bottom: 30px;
   &:hover {
     background-color: get-theme(btn);
   }
-  @media (max-width: 576px){
+
+  @media (max-width: 576px) {
     width: 100%;
   }
 }
@@ -412,24 +447,26 @@ margin-bottom: 30px;
 #active-form {
   background-color: #e7e7e7 !important;
 }
+
 .image-box {
 
-  padding: 20px;  border: dotted;
+  padding: 20px;
+  border: dotted;
   border-color: #e7e7e7;
-  border-radius: 20px;      
+  border-radius: 20px;
 }
 
 .Back-btn {
   width: 220px;
   height: 70px;
- background-color: transparent !important;
-color: black !important;
+  background-color: transparent !important;
+  color: black !important;
   border: 2px solid #1B1B1B;
   border-radius: 10px;
   font-weight: 500;
   font-size: 20px;
   font-family: $font-family;
- 
+
 }
 
 
@@ -462,23 +499,25 @@ color: black !important;
       background-color: darken(white, 10%);
     }
   }
-} 
+}
 
 .right-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; 
+  justify-content: center;
   height: 100%;
-  h3{
+
+  h3 {
     font-weight: 600;
     font-size: 20px;
     font-family: $font-family;
   }
 
   .logo {
-  max-width: 150px;
-}}
+    max-width: 150px;
+  }
+}
 
 .step-5-box {
   width: 100%;
@@ -487,28 +526,33 @@ color: black !important;
   border-radius: 10px;
   padding: 10px;
   text-align: center;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
+
 .login-button {
-    width: 100%;
-    height: 70px;
-    background-color:get-theme(primary);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: 500;
-    font-size: 20px;
-    font-family: $font-family;
+  width: 100%;
+  height: 70px;
+  background-color: get-theme(primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 20px;
+  font-family: $font-family;
 
-    &:hover {
-      background-color: get-theme(btn);
-    }
+  &:hover {
+    background-color: get-theme(btn);
   }
-#file{
-  visibility: hidden;
-
 }
-.back-btns{border: none;}
+
+#file {
+  visibility: hidden;
+}
+
+
+.back-btns {
+  border: none;
+}
 
 .form-next {
   width: 220px;
@@ -525,9 +569,14 @@ color: black !important;
   &:hover {
     background-color: get-theme(btn);
   }
-  @media (max-width: 576px){
+
+  @media (max-width: 576px) {
     margin-top: 10px;
     width: 100%;
     text-align: center;
+  }
+   @media (min-width: 577px) and (max-width:992px) {
+    margin-top: 10px;
+    width: 100%;
   }
 }
